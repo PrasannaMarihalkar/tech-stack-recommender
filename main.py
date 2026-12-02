@@ -46,6 +46,10 @@ def main():
     parser = build_arg_parser()
     args = parser.parse_args()
 
+    if args.top <= 0:
+        print("\n[ERROR] --top must be >= 1\n")
+        sys.exit(1)
+
     try:
         df_raw = load_dataset(args.data)
         df = preprocess_dataframe(df_raw)
